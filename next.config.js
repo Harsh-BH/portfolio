@@ -37,7 +37,7 @@ module.exports = withBundleAnalyzer({
   redirects: async () => [
     {
       source: '/github',
-      destination: 'https://github.com/chr-ge',
+      destination: 'https://github.com/Harsh-BH',
       permanent: true,
     },
   ],

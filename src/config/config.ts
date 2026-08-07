@@ -3,30 +3,35 @@ import { i18n } from '../../next-i18next.config'
 
 export const NAME = 'Harsh Bhatt'
 
+/** Swap this for a custom domain when you have one — everything SEO derives from it. */
+export const SITE_URL = 'https://portfolio-harsh-bhs-projects.vercel.app'
+
+const TITLE = `${NAME} // Software Developer`
+const DESCRIPTION =
+  'Systems, backend and AI engineering — distributed sandboxes, storage engines, language runtimes and LLM tooling. Welcome to my portfolio.'
+
 export const config: Config = {
   isDev: process.env.NODE_ENV === 'development',
   defaultLocale: i18n.defaultLocale,
   revalidateDelay: 30,
   copyright: `© ${new Date().getFullYear()} ${NAME}`,
   seo: {
-    title: `${NAME} // Full-Stack Software Developer`,
-    description:
-      'I build things with my mouse and keyboard. Welcome to my software developer portfolio.',
-    canonical: 'https://chr-ge.com',
+    title: TITLE,
+    description: DESCRIPTION,
+    canonical: SITE_URL,
     openGraph: {
       type: 'website',
       locale: 'en_US',
-      url: 'https://chr-ge.com',
-      title: `${NAME} // Full-Stack Software Developer`,
-      description:
-        'I build things with my mouse and keyboard. Welcome to my software developer portfolio.',
-      site_name: `${NAME} // Full-Stack Software Developer`,
+      url: SITE_URL,
+      title: TITLE,
+      description: DESCRIPTION,
+      site_name: TITLE,
       images: [
         {
-          url: 'https://chr-ge.com/img/banner.png',
+          url: `${SITE_URL}/img/banner.png`,
           width: 1200,
           height: 630,
-          alt: 'chr-ge banner',
+          alt: `${NAME} banner`,
         },
       ],
     },
@@ -34,13 +39,13 @@ export const config: Config = {
       cardType: 'summary',
     },
     languageAlternates: [
-      { hrefLang: 'en', href: 'https://chr-ge.com' },
-      { hrefLang: 'fr', href: 'https://chr-ge.com/fr' },
+      { hrefLang: 'en', href: SITE_URL },
+      { hrefLang: 'fr', href: `${SITE_URL}/fr` },
     ],
     additionalMetaTags: [
       { httpEquiv: 'x-ua-compatible', content: 'IE=edge; chrome=1' },
-      { property: 'msapplication-TileColor', content: '#ffc40d' },
-      { property: 'msapplication-config', content: '/icons/browserconfig.xml' },
+      { property: 'msapplication-TileColor', content: '#ddcbf8' },
+      { property: 'msapplication-config', content: '/browserconfig.xml' },
       { property: 'theme-color', content: '#ffffff' },
     ],
     additionalLinkTags: [
@@ -61,11 +66,11 @@ export const config: Config = {
         sizes: '16x16',
         href: '/icons/favicon-16x16.png',
       },
-      { rel: 'manifest', href: 'site.webmanifest' },
+      { rel: 'manifest', href: '/site.webmanifest' },
       {
         rel: 'mask-icon',
         href: '/icons/safari-pinned-tab.svg',
-        color: '#ffc40d',
+        color: '#805AD5',
       },
       { rel: 'shortcut icon', href: '/icons/favicon.ico' },
     ],

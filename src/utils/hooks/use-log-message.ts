@@ -7,15 +7,14 @@ export const useLogMessage = (): void => {
   useEffect(() => {
     console.info(
       `%c
-         _____ _    _ _____         _____ ______ 
-        / ____| |  | |  __ \\       / ____|  ____|
-       | |    | |__| | |__) |_____| |  __| |__   
-       | |    |  __  |  _  /______| | |_ |  __|  
-       | |____| |  | | | \\ \\      | |__| | |____ 
-        \\_____|_|  |_|_|  \\_\\      \\_____|______|
-    
+        _   _   _    ____  ____  _   _
+       | | | | / \\  |  _ \\/ ___|| | | |
+       | |_| |/ _ \\ | |_) \\___ \\| |_| |
+       |  _  / ___ \\|  _ < ___) |  _  |
+       |_| |_/_/   \\_\\_| \\_\\____/|_| |_|
+
         Check out my portfolio's code on Github:
-        https://github.com/chr-ge/chr-ge.com
+        https://github.com/Harsh-BH/portfolio
         `,
       'color:yellow;font-weight:bold'
     )

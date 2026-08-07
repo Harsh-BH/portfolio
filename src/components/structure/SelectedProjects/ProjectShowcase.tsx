@@ -13,7 +13,7 @@ import {
 } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { usePostHog } from 'posthog-js/react'
-import type { Project } from '@utils/types'
+import type { Image, Project } from '@utils/types'
 
 const MotionBox = motion(Box)
 
@@ -41,7 +41,10 @@ export const ProjectShowcase: React.FC<Project> = ({
       <VStack flex='2' py='4' align='flex-start' justify='center' spacing='4'>
         <Heading as='h3'>{title}</Heading>
         <Divider opacity='1' />
-        <Text>{description[i18n.language as keyof typeof description]}</Text>
+        <Text>
+          {description[i18n.language as keyof typeof description] ??
+            description.en}
+        </Text>
         <HStack spacing='4'>
           {homepage && (
             <Link
@@ -75,6 +78,7 @@ export const ProjectShowcase: React.FC<Project> = ({
           )}
         </HStack>
       </VStack>
+      {image && (
       <Flex flex='3' align='flex-end' pos='relative'>
         <Box
           display={{ md: 'none' }}
@@ -106,11 +110,12 @@ export const ProjectShowcase: React.FC<Project> = ({
           <ImageWithBorder title={title} image={image} />
         </MotionBox>
       </Flex>
+      )}
     </Stack>
   )
 }
 
-const ImageWithBorder: React.FC<Pick<Project, 'title' | 'image'>> = ({
+const ImageWithBorder: React.FC<Pick<Project, 'title'> & { image: Image }> = ({
   title,
   image,
 }) => (

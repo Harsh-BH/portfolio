@@ -33,9 +33,10 @@ export interface Project {
   title: string
   description: {
     en: string
-    fr: string
+    fr?: string
   }
-  image: Image
+  /** Screenshot. Showcased projects need one; compact cards render without it. */
+  image?: Image
   homepage?: string
   github?: string
   technologies: Skill[]

@@ -11,7 +11,6 @@ import {
   useColorModeValue,
 } from '@chakra-ui/react'
 import { FiBriefcase } from 'react-icons/fi'
-import { IconType } from 'react-icons'
 import { IconContext } from 'react-icons'
 import { motion } from 'framer-motion'
 
@@ -27,26 +26,6 @@ interface ExperienceProps {
   companyUrl?: string
   technologies?: string[]
   color?: string
-}
-
-export interface ContributionProps {
-  user: string
-  repository: string
-  role: {
-    label: string
-    color: string
-  }
-  githubUrl: string
-  description: {
-    en: string
-    fr: string
-  }
-  topics: string[]
-  language: {
-    name: string
-    icon: IconType
-    color: string
-  }
 }
 
 export const Experience: React.FC<ExperienceProps> = ({
