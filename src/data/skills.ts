@@ -1,5 +1,7 @@
+// react-icons removed the AWS logo from the `si` pack in 5.7.0, so the AWS mark
+// comes from the Font Awesome pack, which has carried it across every version.
+import { FaAws } from 'react-icons/fa'
 import {
-  SiAmazonwebservices,
   SiApachekafka,
   SiC,
   SiChakraui,
@@ -119,11 +121,7 @@ export const skills: SkillGroup[] = [
     id: '7',
     category: 'cloud',
     skills: [
-      {
-        name: 'Amazon Web Services',
-        icon: SiAmazonwebservices,
-        color: '#232F3E',
-      },
+      { name: 'Amazon Web Services', icon: FaAws, color: '#232F3E' },
       { name: 'Google Cloud Platform', icon: SiGooglecloud, color: '#4285F4' },
       { name: 'Vercel', icon: SiVercel, color: '#000000' },
       { name: 'Render', icon: SiRender, color: '#46E3B7' },
