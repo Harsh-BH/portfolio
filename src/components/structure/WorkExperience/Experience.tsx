@@ -13,6 +13,8 @@ import {
 import { FiBriefcase } from 'react-icons/fi'
 import { IconContext } from 'react-icons'
 import { motion } from 'framer-motion'
+import NextImage from 'next/image'
+import type { Image } from '@utils/types'
 
 // Create motion components for text elements
 const MotionText = motion(Text)
@@ -26,6 +28,7 @@ interface ExperienceProps {
   companyUrl?: string
   technologies?: string[]
   color?: string
+  image?: Image
 }
 
 export const Experience: React.FC<ExperienceProps> = ({
@@ -36,6 +39,7 @@ export const Experience: React.FC<ExperienceProps> = ({
   companyUrl,
   technologies = [],
   color = '#3182CE', // Default blue color
+  image,
 }) => {
   const { t } = useTranslation('common')
   const borderColor = useColorModeValue('black', 'white')
@@ -51,6 +55,25 @@ export const Experience: React.FC<ExperienceProps> = ({
       _hover={{ shadow: 'none', transform: 'translate(8px, 8px)' }}
     >
       <Flex h='full' flexDir='column'>
+        {image && (
+          <Box
+            mb='4'
+            h='40'
+            pos='relative'
+            overflow='hidden'
+            borderColor={borderColor}
+            border='1px solid'
+          >
+            <NextImage
+              src={image.src}
+              alt={company}
+              fill
+              draggable='false'
+              style={{ objectFit: 'cover', objectPosition: 'top' }}
+              sizes='(max-width: 48em) 100vw, (max-width: 80em) 50vw, 33vw'
+            />
+          </Box>
+        )}
         <HStack spacing='1' fontSize='xl'>
           <MotionText 
             fontWeight='semibold'

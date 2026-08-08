@@ -6,6 +6,7 @@ const navItems: Omit<NavItemProps, 'onClose'>[] = [
   { name: 'home', href: '/' },
   { name: 'projects', href: '/#projects' },
   { name: 'Experience', href: '/#experience' },
+  { name: 'Competitions', href: '/#competitions' },
   { name: 'White Papers', href: '/#whitepapers' },
   { name: 'About Me', href: '/#about' },
   

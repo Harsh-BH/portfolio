@@ -2,6 +2,7 @@ import type { GetStaticProps, NextPage } from 'next'
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import { MainLayout } from '@components/layouts/MainLayout'
 import {
+  Competitions,
   // ContactMe,
   Hero,
 
@@ -25,6 +26,7 @@ const Home: NextPage = () => {
       <SelectedProjects />
     
       <WorkExperience />
+      <Competitions />
       <WhitePapers />
       <SkillSet />
       <AboutMe />
