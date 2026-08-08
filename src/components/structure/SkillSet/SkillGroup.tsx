@@ -17,7 +17,8 @@ export interface SkillGroupProps extends ISkillGroup {}
 export const SkillGroup: React.FC<SkillGroupProps> = ({ category, skills }) => {
   const { t } = useTranslation('common')
   const headingColor = useColorModeValue('gray.800', 'gray.100')
-  const initialBorderColor = useColorModeValue('black', 'whiteAlpha.300')
+  // must match SkillBox's defaultBorderColor, which restores it on mouse-leave
+  const initialBorderColor = useColorModeValue('black', 'whiteAlpha.500')
   const [borderColor, setBorderColor] = useState(initialBorderColor)
 
   return (

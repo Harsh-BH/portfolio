@@ -1,9 +1,7 @@
 import { useTranslation } from 'next-i18next'
 import NextLink from 'next/link'
-import { useRouter } from 'next/router'
 import {
   Box,
-  Button,
   Flex,
   HStack,
   IconButton,
@@ -20,17 +18,9 @@ import { Menu } from './Menu'
 
 export const Header: React.FC = () => {
   const { t } = useTranslation('common')
-  const { asPath, locale = 'en', query, pathname, push } = useRouter()
   const { isOpen, onToggle, onClose } = useDisclosure()
   const posthog = usePostHog()
   const { colorMode, toggleColorMode } = useColorMode()
-
-  const toggleLocale = (): void => {
-    posthog.capture('locale_toggled')
-    push({ pathname, query }, asPath, {
-      locale: locale === 'en' ? 'fr' : 'en',
-    })
-  }
 
   return (
     <Box as='header' pos='sticky' zIndex='banner' top='0' left='0' right='0'>
@@ -56,6 +46,22 @@ export const Header: React.FC = () => {
             {NAME}
           </Text>
         </NextLink>
+        {/* absolute so it centres on the header, not on the space left between name and icons */}
+        <Flex
+          pos='absolute'
+          left='0'
+          right='0'
+          top='12'
+          bottom='4'
+          align='center'
+          justify='center'
+          pointerEvents='none'
+          display={{ base: 'none', md: 'flex' }}
+        >
+          <Text fontWeight='bold' fontSize='xl' casing='uppercase'>
+            IIT Kharagpur
+          </Text>
+        </Flex>
         <HStack spacing='2'>
           <IconButton
             aria-label={colorMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
@@ -67,9 +73,6 @@ export const Header: React.FC = () => {
               posthog.capture('color_mode_toggled', { mode: colorMode === 'light' ? 'dark' : 'light' });
             }}
           />
-          <Button variant='icon' size='icon' onClick={toggleLocale}>
-            {locale === 'en' ? 'FR' : 'EN'}
-          </Button>
           <IconButton
             aria-label={t(isOpen ? 'close-menu' : 'open-menu')}
             icon={isOpen ? <CloseIcon /> : <HamburgerIcon />}

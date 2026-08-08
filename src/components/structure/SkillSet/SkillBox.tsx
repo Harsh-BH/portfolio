@@ -14,8 +14,11 @@ export const SkillBox: React.FC<SkillProps> = ({
   setBorderColor,
 }) => {
   const { isOpen, onOpen, onClose, onToggle } = useDisclosure()
-  const bgColor = useColorModeValue('gray.100', 'gray.700')
-  const defaultBorderColor = useColorModeValue('black', 'whiteAlpha.300')
+  // Light in both modes on purpose: brand colors are designed for light
+  // backgrounds and several here are black or near-black (Next.js, Vercel,
+  // AWS, numpy), which disappear on a dark tile.
+  const bgColor = 'gray.100'
+  const defaultBorderColor = useColorModeValue('black', 'whiteAlpha.500')
   
   return (
     <Tooltip

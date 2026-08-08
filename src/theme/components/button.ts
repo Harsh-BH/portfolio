@@ -51,6 +51,7 @@ export const Button: ComponentSingleStyleConfig = {
     navItem: {
       borderRadius: 0,
       bg: 'white',
+      color: 'black', // menu bg is a fixed light gradient, so don't inherit dark-mode white
       justifyContent: 'flex-start',
       minW: '44',
       h: '20',

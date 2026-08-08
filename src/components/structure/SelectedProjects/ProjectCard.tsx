@@ -24,7 +24,7 @@ export const ProjectCard: React.FC<Project> = ({
   technologies,
   tags,
 }) => {
-  const { t, i18n } = useTranslation('common')
+  const { t } = useTranslation('common')
   const posthog = usePostHog()
   const borderColor = useColorModeValue('black', 'white')
   const shadowColor = useColorModeValue('#000000', '#FFFFFF')
@@ -60,8 +60,7 @@ export const ProjectCard: React.FC<Project> = ({
       </Wrap>
 
       <Text flex='1' mt='4' fontSize='sm'>
-        {description[i18n.language as keyof typeof description] ??
-          description.en}
+        {description.en}
       </Text>
 
       <HStack mt='6' spacing='3'>

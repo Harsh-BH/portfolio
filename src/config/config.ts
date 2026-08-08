@@ -38,10 +38,7 @@ export const config: Config = {
     twitter: {
       cardType: 'summary',
     },
-    languageAlternates: [
-      { hrefLang: 'en', href: SITE_URL },
-      { hrefLang: 'fr', href: `${SITE_URL}/fr` },
-    ],
+    languageAlternates: [{ hrefLang: 'en', href: SITE_URL }],
     additionalMetaTags: [
       { httpEquiv: 'x-ua-compatible', content: 'IE=edge; chrome=1' },
       { property: 'msapplication-TileColor', content: '#ddcbf8' },

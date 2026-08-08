@@ -24,7 +24,7 @@ export const ProjectShowcase: React.FC<Project> = ({
   homepage,
   github,
 }) => {
-  const { t, i18n } = useTranslation('common')
+  const { t } = useTranslation('common')
   const posthog = usePostHog()
 
   return (
@@ -42,8 +42,7 @@ export const ProjectShowcase: React.FC<Project> = ({
         <Heading as='h3'>{title}</Heading>
         <Divider opacity='1' />
         <Text>
-          {description[i18n.language as keyof typeof description] ??
-            description.en}
+          {description.en}
         </Text>
         <HStack spacing='4'>
           {homepage && (
