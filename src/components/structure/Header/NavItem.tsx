@@ -1,29 +1,54 @@
 import { useTranslation } from 'next-i18next'
-import type { TFuncKey } from 'i18next'
 import NextLink from 'next/link'
-import { useRouter } from 'next/router'
-import { Button } from '@chakra-ui/react'
+import { chakra } from '@chakra-ui/react'
+import type { sections } from '@data/sections'
+import { EASE } from '../../../theme/ease'
+
+type Section = (typeof sections)[number]
 
 export interface NavItemProps {
-  name: TFuncKey<'common'>
-  href: string
-  onClose: () => void
+  id: Section['id']
+  label: Section['label']
+  isActive: boolean
+  onClick?: () => void
 }
 
-export const NavItem: React.FC<NavItemProps> = ({ name, href, onClose }) => {
+export const NavItem: React.FC<NavItemProps> = ({
+  id,
+  label,
+  isActive,
+  onClick,
+}) => {
   const { t } = useTranslation('common')
-  const { pathname } = useRouter()
 
   return (
-    <NextLink href={href} passHref legacyBehavior>
-      <Button
-        as='a'
-        aria-current={pathname === href ? 'page' : 'false'}
-        variant='navItem'
-        onClick={onClose}
+    <NextLink href={`/#${id}`} passHref legacyBehavior>
+      <chakra.a
+        pos='relative'
+        py='2'
+        fontSize={{ base: 'lg', lg: 'sm' }}
+        fontWeight='medium'
+        alignSelf='flex-start'
+        color={isActive ? 'ink' : 'muted'}
+        aria-current={isActive ? 'location' : undefined}
+        transition='color 0.2s ease'
+        _hover={{ color: 'ink' }}
+        _after={{
+          content: '""',
+          pos: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: '1',
+          h: '1px',
+          bg: 'accent',
+          transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
+          transformOrigin: 'left',
+          transition: `transform 0.4s ${EASE}`,
+        }}
+        onClick={onClick}
       >
-        {t(name)}
-      </Button>
+        {t(label)}
+      </chakra.a>
     </NextLink>
   )
 }

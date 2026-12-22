@@ -3,25 +3,35 @@ import type { ComponentSingleStyleConfig } from '@chakra-ui/react'
 export const Heading: ComponentSingleStyleConfig = {
   variants: {
     hero: {
-      color: '#383434',
+      color: 'ink',
       fontWeight: 'bold',
       textTransform: 'uppercase',
     },
     section: {
-      color: '#383434',
-      fontWeight: 'bold',
-      textTransform: 'uppercase',
-    },
-    skillCategory: {
-      fontSize: '2rem',
+      color: 'ink',
       fontFamily: 'body',
-      color: '#4A5568',
+      fontWeight: 'semibold',
+      letterSpacing: '-0.01em',
+    },
+    entry: {
+      color: 'ink',
+      fontFamily: 'body',
+      fontWeight: 'semibold',
+      letterSpacing: '-0.01em',
+      lineHeight: 1.3,
     },
   },
   sizes: {
     hero: {
-      fontSize: { base: '4xl', md: '4rem' },
-      lineHeight: 1,
+      fontSize: 'clamp(1.75rem, 6.2vw, 4.75rem)',
+      lineHeight: 1.05,
+    },
+    section: {
+      fontSize: 'xl',
+      lineHeight: 1.3,
+    },
+    entry: {
+      fontSize: 'xl',
     },
   },
 }

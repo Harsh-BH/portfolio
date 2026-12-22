@@ -36,14 +36,14 @@ export const config: Config = {
       ],
     },
     twitter: {
-      cardType: 'summary',
+      cardType: 'summary_large_image',
     },
     languageAlternates: [{ hrefLang: 'en', href: SITE_URL }],
     additionalMetaTags: [
       { httpEquiv: 'x-ua-compatible', content: 'IE=edge; chrome=1' },
-      { property: 'msapplication-TileColor', content: '#ddcbf8' },
+      { property: 'msapplication-TileColor', content: '#6B46C1' },
       { property: 'msapplication-config', content: '/browserconfig.xml' },
-      { property: 'theme-color', content: '#ffffff' },
+      { property: 'theme-color', content: '#FBFBFA' },
     ],
     additionalLinkTags: [
       {
@@ -75,6 +75,7 @@ export const config: Config = {
   email: 'harsh.aby.007@gmail.com',
   email_link: 'mailto:harsh.aby.007@gmail.com',
   github: 'https://github.com/Harsh-BH',
+  resume: '/Harsh-Bhatt-Resume.pdf',
   linkedin: 'https://www.linkedin.com/in/harsh-bhatt-114a2a293/',
 }
 
@@ -87,5 +88,6 @@ interface Config {
   email: string
   email_link: string
   github: string
+  resume: string
   linkedin: string
 }

@@ -3,29 +3,25 @@ import ConvolveScholar from '@public/img/competitions/convolve-scholar.png'
 // TODO(harsh): only Convolve had a screenshot in its repo — the others are
 // notebook/backend projects with no UI. Drop a PNG in public/img/competitions/
 // and add `image: { src: <Import> }` to give the rest a picture too.
-//
-// TODO(harsh): `result` is the badge on each card. None of the repo READMEs
-// record a placement, so these hold the track/round I could verify instead.
-// Replace with the real finish ("Winner", "1st Runner-Up", "Top 10 Finalist")
-// wherever you actually placed — don't ship a claim you can't back.
+// `result` is the badge: a finish where there is one, otherwise the track.
+// Entries without `repoUrl` have a private repo, so there is nothing to link to.
 export const competitions = [
   {
     name: 'Amex Campus Challenge 2026',
-    result: 'Round 1',
+    result: 'Finalist',
     period: 'June 2026 - July 2026',
     repoUrl: 'https://github.com/Harsh-BH/amex-2026',
     description:
-      'Ranked 500,000 Premier cardmembers by profitability with no labels available — the only supervision was a single scalar from the public leaderboard. Built an interpretable linear revenue−cost model (net interest income, interchange, portal margin, expected credit loss) and inverted the leaderboard signal to calibrate it.',
+      'Ranked 500,000 Premier cardmembers by profitability with no labels to learn from. Combining 30 revenue-minus-cost equations raised capture of the true top 20% from 44.9% to 91.9%, with a model simple enough to explain line by line.',
     technologies: ['Python', 'Pandas', 'Feature Engineering', 'Ranking'],
   },
   {
-    name: 'Amex CodeStreet 2026',
-    result: 'Round 1 · Theme 1',
-    period: 'July 2026',
-    repoUrl: 'https://github.com/Harsh-BH/codestreet-2026',
+    name: 'Inter IIT Tech Meet 13.0 — Dream11',
+    result: 'Gold (team)',
+    period: 'November 2024 - December 2024',
     description:
-      'Fulcrum — a neutral, closed-loop dispute and chargeback resolution engine. Researched Amex’s real dispute lifecycle down to the CBNOT/EPTRN/GRRCN record layouts, which surfaced that Amex has no arbitration or second presentment, and designed the HLD around its actual adjudication model.',
-    technologies: ['System Design', 'Research', 'Python'],
+      'Predict which 11 of 22 players will top the fantasy scoreboard. Our pipeline ranks players with 9 XGBoost models trained on 17,891 matches, and gets 8.09 of the 11 right per T20 on 22 held-out games. I built the features for the Test format.',
+    technologies: ['Python', 'XGBoost', 'Feature Engineering'],
   },
   {
     name: 'Convolve 4.0 — Pan-IIT AI/ML Hackathon',
@@ -38,10 +34,17 @@ export const competitions = [
     technologies: ['Qdrant', 'Neo4j', 'FastAPI', 'Next.js', 'RAG'],
   },
   {
+    name: 'Amex CodeStreet 2026',
+    result: 'Round 1 · Theme 1',
+    period: 'July 2026',
+    description:
+      'Fulcrum — a neutral, closed-loop dispute and chargeback resolution engine. Researched Amex’s real dispute lifecycle down to the CBNOT/EPTRN/GRRCN record layouts, which surfaced that Amex has no arbitration or second presentment, and designed the HLD around its actual adjudication model.',
+    technologies: ['System Design', 'Research', 'Python'],
+  },
+  {
     name: 'Kharagpur Data Science Hackathon 2026',
     result: 'Task A',
     period: 'December 2025 - January 2026',
-    repoUrl: 'https://github.com/Harsh-BH/kdsh-2026',
     description:
       'Constraint-verification pipeline built on a streaming architecture — ingestion to extraction to state to constraints to decision — with per-narrative state isolation to prevent knowledge leaks between documents.',
     technologies: ['Python', 'Pathway', 'FastAPI', 'LLMs'],
@@ -54,13 +57,5 @@ export const competitions = [
     description:
       'Multimodal price prediction from product text and images, scored on SMAPE. Built the EDA and feature-engineering pipeline and a joint text+vision model over the downloaded product image set.',
     technologies: ['PyTorch', 'Multimodal ML', 'Python'],
-  },
-  {
-    name: 'Inter IIT Tech Meet 13.0 — Dream11',
-    result: 'Mid-Prep problem statement',
-    period: 'November 2024 - December 2024',
-    description:
-      'Engineered 20+ performance, venue and team-aggregated features across the full historical cricket dataset. Reached 112.9 MAE and 7.07 ACP match-wise by combining player-ranking and fantasy-point-distribution pipelines, and shipped a product UI with 5+ Gen AI features including a chatbot and team recommendations.',
-    technologies: ['Python', 'Feature Engineering', 'Gen AI', 'React'],
   },
 ]

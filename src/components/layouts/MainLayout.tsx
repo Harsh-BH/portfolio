@@ -10,15 +10,14 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   children,
   ...props
 }) => (
-  <Container maxW='container.xl'>
+  <Container maxW='container.xl' px={{ base: '0', sm: '4' }}>
     <Flex
       minH='100vh'
       direction='column'
-      borderColor='black'
-      borderTop={{ base: '1px solid', sm: 'none' }}
-      borderBottom={{ base: '1px solid', sm: 'none' }}
-      borderLeft='1px solid'
-      borderRight='1px solid'
+      borderStyle='solid'
+      borderColor='line'
+      borderLeftWidth={{ base: '0', sm: '1px' }}
+      borderRightWidth={{ base: '0', sm: '1px' }}
     >
       <Header />
       <Box as='main' flex={1} {...props}>

@@ -2,87 +2,133 @@ import { useTranslation } from 'next-i18next'
 import NextLink from 'next/link'
 import {
   Box,
+  chakra,
   Flex,
   HStack,
   IconButton,
+  Link,
   Text,
-  useDisclosure,
   useColorMode,
-  useColorModeValue,
-  Icon,
+  useDisclosure,
 } from '@chakra-ui/react'
-import { MoonIcon, SunIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
+import { CloseIcon, HamburgerIcon, MoonIcon, SunIcon } from '@chakra-ui/icons'
 import { usePostHog } from 'posthog-js/react'
-import { NAME } from '@config/config'
+import { config, NAME } from '@config/config'
+import { sections } from '@data/sections'
+import { useActiveSection } from '@utils/hooks/use-active-section'
 import { Menu } from './Menu'
+import { NavItem } from './NavItem'
+
+/** Cross-fades the page where View Transitions exist, switches instantly elsewhere. */
+const withFade = (update: () => void) => {
+  const doc = document as Document & {
+    startViewTransition?: (callback: () => void) => unknown
+  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!doc.startViewTransition || reduced) return update()
+  doc.startViewTransition(update)
+}
 
 export const Header: React.FC = () => {
   const { t } = useTranslation('common')
   const { isOpen, onToggle, onClose } = useDisclosure()
   const posthog = usePostHog()
   const { colorMode, toggleColorMode } = useColorMode()
+  const activeId = useActiveSection()
+  const nextMode = colorMode === 'light' ? 'dark' : 'light'
 
   return (
-    <Box as='header' pos='sticky' zIndex='banner' top='0' left='0' right='0'>
+    <Box as='header' pos='sticky' zIndex='banner' top='0'>
       <Flex
         pos='relative'
         zIndex='banner'
         align='center'
         justify='space-between'
-        bg={useColorModeValue('white', 'gray.800')}
-        pt='12'
-        pb='4'
+        h='header.height'
+        bg='paper'
         px={{ base: '4', md: '8' }}
-        borderColor={useColorModeValue('black', 'white')}
         borderBottom='1px solid'
+        borderColor='line'
       >
-        <NextLink href='/' passHref legacyBehavior>
+        <HStack spacing='4' align='center'>
+          <NextLink href='/' passHref legacyBehavior>
+            <chakra.a
+              fontFamily='heading'
+              fontWeight='bold'
+              fontSize={{ base: 'sm', md: 'md' }}
+              textTransform='uppercase'
+              whiteSpace='nowrap'
+              // Hanson sits high in its line box
+              pt='1'
+            >
+              {NAME}
+            </chakra.a>
+          </NextLink>
           <Text
-            as='a'
-            fontWeight='bold'
-            fontSize={{ base: 'lg', md: '2xl' }}
-            casing='uppercase'
+            // No room beside the full nav until xl
+            display={{ base: 'none', md: 'block', lg: 'none', xl: 'block' }}
+            fontSize='sm'
+            color='muted'
+            whiteSpace='nowrap'
           >
-            {NAME}
-          </Text>
-        </NextLink>
-        {/* absolute so it centres on the header, not on the space left between name and icons */}
-        <Flex
-          pos='absolute'
-          left='0'
-          right='0'
-          top='12'
-          bottom='4'
-          align='center'
-          justify='center'
-          pointerEvents='none'
-          display={{ base: 'none', md: 'flex' }}
-        >
-          <Text fontWeight='bold' fontSize='xl' casing='uppercase'>
             IIT Kharagpur
           </Text>
-        </Flex>
-        <HStack spacing='2'>
+        </HStack>
+        <HStack spacing={{ base: '1', lg: '6' }}>
+          <HStack
+            as='nav'
+            aria-label='Sections'
+            spacing='6'
+            display={{ base: 'none', lg: 'flex' }}
+          >
+            {sections.map(({ id, label }) => (
+              <NavItem
+                key={id}
+                id={id}
+                label={label}
+                isActive={id === activeId}
+              />
+            ))}
+            <Link
+              href={config.resume}
+              px='3'
+              py='1.5'
+              border='1px solid'
+              borderColor='line'
+              fontSize='sm'
+              fontWeight='medium'
+              transition='color 0.2s ease, border-color 0.2s ease'
+              _hover={{ color: 'accent', borderColor: 'accent' }}
+              onClick={() =>
+                posthog.capture('resume_clicked', { from: 'header' })
+              }
+              isExternal
+            >
+              {t('resume')}
+            </Link>
+          </HStack>
           <IconButton
-            aria-label={colorMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            aria-label={`Switch to ${nextMode} mode`}
             icon={colorMode === 'light' ? <MoonIcon /> : <SunIcon />}
             variant='icon'
             size='icon'
             onClick={() => {
-              toggleColorMode();
-              posthog.capture('color_mode_toggled', { mode: colorMode === 'light' ? 'dark' : 'light' });
+              withFade(toggleColorMode)
+              posthog.capture('color_mode_toggled', { mode: nextMode })
             }}
           />
           <IconButton
+            display={{ lg: 'none' }}
             aria-label={t(isOpen ? 'close-menu' : 'open-menu')}
-            icon={isOpen ? <CloseIcon /> : <HamburgerIcon />}
+            aria-expanded={isOpen}
+            icon={isOpen ? <CloseIcon boxSize='3.5' /> : <HamburgerIcon />}
             variant='icon'
             size='icon'
             onClick={onToggle}
           />
         </HStack>
       </Flex>
-      <Menu isOpen={isOpen} onClose={onClose} />
+      <Menu isOpen={isOpen} onClose={onClose} activeId={activeId} />
     </Box>
   )
 }

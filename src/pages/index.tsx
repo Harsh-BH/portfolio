@@ -5,7 +5,6 @@ import {
   Competitions,
   // ContactMe,
   Hero,
-
   SelectedProjects,
   SkillSet,
   SlashDivider,
@@ -24,7 +23,6 @@ const Home: NextPage = () => {
       <Hero />
       <SlashDivider />
       <SelectedProjects />
-    
       <WorkExperience />
       <Competitions />
       <WhitePapers />

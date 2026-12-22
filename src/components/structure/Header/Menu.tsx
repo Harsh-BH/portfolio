@@ -1,50 +1,49 @@
 import { Stack } from '@chakra-ui/react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { NavItem, type NavItemProps } from './NavItem'
-
-const navItems: Omit<NavItemProps, 'onClose'>[] = [
-  { name: 'home', href: '/' },
-  { name: 'projects', href: '/#projects' },
-  { name: 'Experience', href: '/#experience' },
-  { name: 'Competitions', href: '/#competitions' },
-  { name: 'White Papers', href: '/#whitepapers' },
-  { name: 'About Me', href: '/#about' },
-  
-  
-  // { name: 'contact', href: '/#contact' },
-]
+import { sections } from '@data/sections'
+import { EASE_CURVE } from '../../../theme/ease'
+import { NavItem } from './NavItem'
 
 const MotionStack = motion(Stack)
 
 interface MenuProps {
   isOpen: boolean
   onClose: () => void
+  activeId: string | null
 }
 
-export const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => (
+/** Small screens only; from `lg` up the links sit in the header itself. */
+export const Menu: React.FC<MenuProps> = ({ isOpen, onClose, activeId }) => (
   <AnimatePresence initial={false}>
     {isOpen && (
       <MotionStack
         key='header-menu'
         as='nav'
+        aria-label='Sections'
+        display={{ base: 'flex', lg: 'none' }}
         pos='absolute'
-        zIndex='sticky'
+        top='var(--chakra-sizes-header-height)'
         left='0'
         right='0'
-        py='4'
+        py='6'
         px={{ base: '4', md: '8' }}
-        direction={{ base: 'column', md: 'row' }}
-        spacing='4'
-        borderColor='black'
+        spacing='1'
+        bg='paper'
         borderBottom='1px solid'
-        bgGradient='linear(to-r, #DFE9F3, white)'
-        initial={{ opacity: 0, top: '0rem' }}
-        animate={{ opacity: 1, top: 'var(--chakra-sizes-header-height)' }}
-        exit={{ opacity: 0, top: '0rem' }}
-        transition={{ ease: 'circOut' }}
+        borderColor='line'
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.3, ease: EASE_CURVE }}
       >
-        {navItems.map((item) => (
-          <NavItem key={item.name} onClose={onClose} {...item} />
+        {sections.map(({ id, label }) => (
+          <NavItem
+            key={id}
+            id={id}
+            label={label}
+            isActive={id === activeId}
+            onClick={onClose}
+          />
         ))}
       </MotionStack>
     )}

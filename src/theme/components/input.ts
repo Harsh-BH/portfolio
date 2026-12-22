@@ -4,10 +4,10 @@ import type { PartsStyleFunction } from '@chakra-ui/theme-tools'
 
 export const variantPrimary: PartsStyleFunction<typeof parts> = () => ({
   field: {
-    bg: 'white',
+    bg: 'paper',
     borderRadius: 0,
-    borderColor: 'black',
-    border: '1px solid black',
+    border: '1px solid',
+    borderColor: 'line',
     _disabled: {
       opacity: 0.5,
       cursor: 'not-allowed',

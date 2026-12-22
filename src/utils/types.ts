@@ -1,14 +1,8 @@
 import type { StaticImageData } from 'next/image'
-import type { IconProps } from '@chakra-ui/react'
 import type { IconType } from 'react-icons'
 
 export interface Image {
   src: StaticImageData
-}
-
-export interface Tag {
-  label: string
-  colorScheme: string
 }
 
 export interface RoleType {
@@ -18,7 +12,7 @@ export interface RoleType {
 
 export interface Skill {
   name: string
-  icon: IconType | ((props: IconProps) => JSX.Element)
+  icon: IconType
   color: string
 }
 
@@ -35,11 +29,10 @@ export interface Project {
     en: string
     fr?: string
   }
-  /** Screenshot. Showcased projects need one; compact cards render without it. */
+  /** Screenshot, shown in the hover preview when there is one. */
   image?: Image
   homepage?: string
   github?: string
   technologies: Skill[]
-  tags: Tag[]
-  isShowcased: boolean
+  tags: string[]
 }

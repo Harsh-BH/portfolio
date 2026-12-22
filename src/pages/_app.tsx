@@ -3,6 +3,7 @@ import Head from 'next/head'
 import { Analytics } from '@vercel/analytics/react'
 import { appWithTranslation } from 'next-i18next'
 import { DefaultSeo } from 'next-seo'
+import { MotionConfig } from 'framer-motion'
 import posthog from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
 import { ChakraProvider, ColorModeScript } from '@chakra-ui/react'
@@ -36,7 +37,9 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
         <ColorModeScript initialColorMode={theme.config.initialColorMode} />
         <ChakraProvider theme={theme}>
           <Fonts />
-          <Component {...pageProps} />
+          <MotionConfig reducedMotion='user'>
+            <Component {...pageProps} />
+          </MotionConfig>
         </ChakraProvider>
       </PostHogProvider>
     </>

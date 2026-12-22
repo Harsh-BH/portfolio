@@ -1,52 +1,94 @@
-import { useTranslation } from 'next-i18next'
-import { Box, Heading, SimpleGrid, VStack, useColorModeValue } from '@chakra-ui/react'
-import { workExperiences } from '@data/experience' // You'll need to create this data file
-import { Experience } from './Experience' // You'll need to create this component
+import { useRef } from 'react'
+import {
+  Box,
+  chakra,
+  Heading,
+  Link,
+  ListItem,
+  Text,
+  UnorderedList,
+} from '@chakra-ui/react'
+import { motion, useScroll, useSpring } from 'framer-motion'
+import { Reveal } from '@components/meta'
+import { workExperiences } from '@data/experience'
+import { Section } from '../Section/Section'
+
+const Progress = chakra(motion.div)
 
 export const WorkExperience: React.FC = () => {
-  const { t } = useTranslation('common')
-  const bgGradient = useColorModeValue(
-    'linear-gradient(90deg, #93A5CF 0%, #E4EFE9 100%)',
-    'linear-gradient(90deg, #4B6CB7 0%, #182848 100%)'
-  )
-  const borderColor = useColorModeValue('black', 'white')
-  const headingColor = useColorModeValue('black', 'white')
+  const ref = useRef<HTMLDivElement>(null)
+  // Fills as the timeline passes the middle of the viewport.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 60%', 'end 60%'],
+  })
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <VStack
-      id = 'experience'
-      as='section'
-      align='stretch'
-      pb='20'
-      borderColor={borderColor}
-      borderTop='1px solid'
-      spacing='16'
-    >
-      <Box
-        px={{ base: '4', md: '8' }}
-        pt='32'
-        pb='3'
-        bg={bgGradient}
-      >
-        <Heading
-          as='h2'
-          variant='section'
-          color={headingColor}
-          size='2xl'
-          wordBreak={{ base: 'break-all', sm: 'break-word' }}
-        >
-          {t('work-experience', 'Experience')}
-        </Heading>
-      </Box>
-      <SimpleGrid
-        columns={{ base: 1, md: 2, xl: 3 }}
-        px={{ base: '4', md: '8' }}
-        spacing='16'
-      >
-        {workExperiences.map((experience) => (
-          <Experience key={experience.company} {...experience} />
+    <Section id='experience'>
+      <Box ref={ref} pos='relative' pl={{ base: '7', md: '10' }}>
+        <Box pos='absolute' left='0' top='2' bottom='0' w='1px' bg='hair' />
+        <Progress
+          pos='absolute'
+          left='0'
+          top='2'
+          bottom='0'
+          w='1px'
+          bg='accent'
+          style={{ scaleY, originY: 0 }}
+          // No scroll-linked movement for reduced motion: show it filled.
+          sx={{
+            '@media (prefers-reduced-motion: reduce)': {
+              transform: 'none !important',
+            },
+          }}
+        />
+        {workExperiences.map((job) => (
+          <Reveal
+            key={job.company}
+            pos='relative'
+            pb='14'
+            _last={{ pb: '0' }}
+            _before={{
+              content: '""',
+              pos: 'absolute',
+              top: '2',
+              left: { base: '-7', md: '-10' },
+              ml: '-3px',
+              boxSize: '7px',
+              borderRadius: 'full',
+              bg: 'accent',
+            }}
+          >
+            <Text fontSize='sm' color='muted'>
+              {job.period}
+            </Text>
+            <Heading as='h3' variant='entry' size='entry' mt='1'>
+              <Link href={job.companyUrl} variant='slide' isExternal>
+                {job.company}
+              </Link>
+            </Heading>
+            <Text mt='1' fontWeight='medium'>
+              {job.role}
+            </Text>
+            <Text mt='3' maxW='65ch' color='muted'>
+              {job.description}
+            </Text>
+            {job.highlights && (
+              <UnorderedList mt='3' ml='5' spacing='1.5' maxW='65ch'>
+                {job.highlights.map((highlight) => (
+                  <ListItem key={highlight}>{highlight}</ListItem>
+                ))}
+              </UnorderedList>
+            )}
+            {job.technologies.length > 0 && (
+              <Text mt='4' fontSize='sm'>
+                {job.technologies.join(' · ')}
+              </Text>
+            )}
+          </Reveal>
         ))}
-      </SimpleGrid>
-    </VStack>
+      </Box>
+    </Section>
   )
 }

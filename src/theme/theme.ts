@@ -4,35 +4,45 @@ import { Button, Heading, Input, Link, Textarea } from './components'
 export const theme = extendTheme({
   colors: {
     black: '#16161D',
-    primary: {
-      100: '#AAEFF0',
-      200: '#77E5E7',
-      300: '#55DFE1',
-      400: '#33D8DB',
-      500: '#22c1c3',
-      600: '#1EA5A7',
-      700: '#19898B',
-      800: '#146E6F',
-      900: '#0C4546',
-    },
-    secondary: {
-      100: '#FEE6B3',
-      200: '#FED886',
-      300: '#FDCE68',
-      400: '#FDC449',
-      500: '#fdbb2d',
-      600: '#FBAC03',
-      700: '#D19002',
-      800: '#A77302',
+  },
+  // The whole palette. Components use these names and never a raw colour, which
+  // is what keeps dark mode from drifting.
+  semanticTokens: {
+    colors: {
+      paper: { default: '#FBFBFA', _dark: '#131317' },
+      ink: { default: '#16161D', _dark: '#ECECEA' },
+      muted: { default: '#5E5E68', _dark: '#A3A3AC' },
+      line: { default: '#16161D', _dark: 'rgba(255, 255, 255, 0.3)' },
+      hair: {
+        default: 'rgba(22, 22, 29, 0.16)',
+        _dark: 'rgba(255, 255, 255, 0.14)',
+      },
+      accent: { default: '#6B46C1', _dark: '#B9A3F5' },
     },
   },
   styles: {
     global: {
       html: {
-        // scrollBehavior: 'smooth',
+        scrollBehavior: 'smooth',
+      },
+      body: {
+        bg: 'paper',
+        color: 'ink',
       },
       '::selection': {
-        background: 'yellow.400',
+        background: 'accent',
+        color: 'paper',
+      },
+      // Theme toggle cross-fade (View Transitions, see Header)
+      '::view-transition-old(root), ::view-transition-new(root)': {
+        animationDuration: '0.35s',
+      },
+      '@media (prefers-reduced-motion: reduce)': {
+        html: { scrollBehavior: 'auto' },
+        '*, *::before, *::after': {
+          animation: 'none !important',
+          transition: 'none !important',
+        },
       },
     },
   },
@@ -40,12 +50,9 @@ export const theme = extendTheme({
     heading: 'Hanson, sans-serif',
     body: 'Manrope Variable, sans-serif',
   },
-  shadows: {
-    gray: '0 0 1px 2px rgba(75, 85, 99, .75)',
-  },
   sizes: {
     header: {
-      height: '6.5625rem',
+      height: '4.5rem',
     },
   },
   components: {

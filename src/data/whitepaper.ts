@@ -3,7 +3,7 @@ export const whitePapers = [
     title: 'The Continuum Memory Architecture',
     date: 'February 2026',
     description:
-      'A bio-isomorphic framework for long-horizon agentic memory. Grounded in Complementary Learning Systems theory, CMA pairs rapid episodic encoding via Bayesian Surprise with slow semantic consolidation over a sleep cycle — reporting +66.7% on temporal reasoning and +28.4% on multi-hop inference over SOTA RAG baselines on LOCOMO and LongBench. With Shriya Sinha.',
+      'A bio-isomorphic framework for long-horizon agentic memory. Grounded in Complementary Learning Systems theory, CMA pairs rapid episodic encoding via Bayesian Surprise with slow semantic consolidation over a sleep cycle. A design proposal; the measured follow-up is in the Memora project. With Shriya Sinha.',
     link: '/papers/continuum-memory-architecture.pdf',
     topics: ['Agentic Memory', 'CLS Theory', 'Knowledge Graphs', 'RAG'],
   },
@@ -19,7 +19,7 @@ export const whitePapers = [
     title: 'Fin-GAN: A Generative Adversarial Network for Financial Data',
     date: 'December 2024',
     description:
-      'Modeling financial time-series with generative adversarial networks.',
+      'Applying the Fin-GAN method of Vuletić and Cont (2023) to half-day TCS returns against the Nifty IT index. The TradeGAN repository has the corrected results.',
     link: 'https://drive.google.com/file/d/1E1ffXdFu_eP2Qv3nF-7YkyV6m7HUgP7I/view?usp=sharing',
     topics: ['GAN', 'AI', 'ML', 'Finance', 'Data'],
   },

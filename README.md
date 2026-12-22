@@ -4,20 +4,22 @@ Personal portfolio website built with Next.js and TypeScript.
 
 ## Overview
 
-A single-page personal portfolio for Harsh Bhatt showcasing selected projects, work experience, published white papers, technical skills, and a short bio. The site is built with the Next.js Pages Router and styled with Chakra UI, and it uses Framer Motion for animated transitions throughout. Content is data-driven (projects, experience, skills, and white papers live in typed data files) and the interface is internationalized with English and French locales.
+A single-page personal portfolio for Harsh Bhatt showcasing selected projects, work experience, published white papers, technical skills, and a short bio. The site is built with the Next.js Pages Router and styled with Chakra UI, and it uses Framer Motion for animated transitions throughout. Content is data-driven (projects, experience, skills, and white papers live in typed data files) and interface strings live in a locale file.
 
 ## Features
 
-- **Animated hero section** with a looping gradient background and motion-based entrance animations.
-- **Selected projects** section driven by a typed project list — each entry includes a screenshot, description, technology stack (rendered with brand icons), tags, and links to the live site and GitHub repo. Includes a marquee of additional projects and per-project dynamic routes at `/projects/[slug]`.
-- **Work experience** timeline plus an open-source contributions list.
+- **Hero section** with a shifting pastel gradient and a line-by-line headline reveal.
+- **Selected projects** section driven by a typed project list — a text-first index where hovering a row dims the others and previews its screenshot and stack. Display order is array order in `src/data/projects.ts`.
+- **Project write-ups** at `/projects/[slug]`, one per entry in `src/data/case-studies.ts`.
+- **Work experience** timeline with a scroll-linked progress line.
 - **White papers** section linking to published documents.
-- **Skill set** section grouping technologies into categorized skill boxes.
+- **Skill set** section listing technologies by category.
 - **About Me** section with bio and profile image.
-- **Responsive header** with an animated mobile navigation menu, plus a footer.
-- **Internationalization (i18n)** via `next-i18next` with English and French translations (`public/locales`).
+- **Responsive header** with an active-section marker and a mobile menu, plus a footer.
+- **Internationalization (i18n)** via `next-i18next` (English, in `public/locales`).
 - **SEO** defaults configured through `next-seo` (Open Graph, Twitter, canonical, and language alternates).
-- **Custom theming** with a dedicated Chakra UI theme and custom fonts.
+- **Custom theming** with a small set of semantic colour tokens (`src/theme/theme.ts`) shared by light and dark mode.
+- **Reduced motion** respected throughout.
 - **Security headers** configured via `next-safe` in the Next.js config.
 - A contact form component (built with React Hook Form + Zod) is included in the codebase but currently disabled on the home page.
 
@@ -77,7 +79,7 @@ yarn analyze       # Build with the bundle analyzer enabled
 
 ```
 public/                 Static assets (images, icons, fonts, locales, manifest)
-  locales/              en/ and fr/ translation files
+  locales/              en/ interface strings
   img/projects/         Project screenshots
 src/
   pages/                Next.js pages (index, projects/[slug], _app, _document, 404)

@@ -14,12 +14,14 @@ import {
   SiGithubactions,
   SiGo,
   SiGooglecloud,
+  SiJavascript,
   SiJupyter,
   SiKubernetes,
   SiLinux,
   SiMongodb,
   SiMysql,
   SiNeo4J,
+  SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
   SiNumpy,
@@ -41,7 +43,6 @@ import {
   SiVercel,
   SiVite,
 } from 'react-icons/si'
-import { Javascript } from '@components/icons'
 import type { SkillGroup } from '@utils/types'
 
 export const skills: SkillGroup[] = [
@@ -53,7 +54,7 @@ export const skills: SkillGroup[] = [
       { name: 'C++', icon: SiCplusplus, color: '#00599C' },
       { name: 'Python', icon: SiPython, color: '#3776AB' },
       { name: 'Typescript', icon: SiTypescript, color: '#3178C6' },
-      { name: 'Javascript', icon: Javascript, color: '#F7DF1E' },
+      { name: 'Javascript', icon: SiJavascript, color: '#F7DF1E' },
       { name: 'C', icon: SiC, color: '#A8B9CC' },
     ],
   },
@@ -62,6 +63,7 @@ export const skills: SkillGroup[] = [
     category: 'back-end',
     skills: [
       { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
+      { name: 'NestJS', icon: SiNestjs, color: '#E0234E' },
       { name: 'Express', icon: SiExpress, color: '#000000' },
       { name: 'FastAPI', icon: SiFastapi, color: '#009688' },
       { name: 'Flask', icon: SiFlask, color: '#000000' },
