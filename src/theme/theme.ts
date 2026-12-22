@@ -17,6 +17,9 @@ export const theme = extendTheme({
         default: 'rgba(22, 22, 29, 0.16)',
         _dark: 'rgba(255, 255, 255, 0.14)',
       },
+      /** Neutral chart bars and faint drawing lines; 3:1 on paper. */
+      bar: { default: '#8A8A95', _dark: '#73737E' },
+      alert: { default: '#C53030', _dark: '#FC8181' },
       accent: { default: '#6B46C1', _dark: '#B9A3F5' },
     },
   },

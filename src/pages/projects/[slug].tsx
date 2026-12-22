@@ -14,6 +14,9 @@ import {
 } from '@chakra-ui/react'
 import { MainLayout } from '@components/layouts/MainLayout'
 import { Reveal } from '@components/meta'
+import { BarChart } from '@components/project/BarChart'
+import { FlowDiagram } from '@components/project/FlowDiagram'
+import { ProjectArt } from '@components/project/ProjectArt'
 import { config, NAME, SITE_URL } from '@config/config'
 import { caseStudies } from '@data/case-studies'
 import { projects } from '@data/projects'
@@ -68,9 +71,20 @@ const ProjectPage: NextPage<{ slug: string }> = ({ slug }) => {
           >
             {project.title}
           </Heading>
-          <Text mt='8' maxW='62ch' fontSize={{ base: 'lg', md: 'xl' }}>
-            {study.problem}
-          </Text>
+          <Flex
+            mt='8'
+            gap='10'
+            justify='space-between'
+            align='center'
+            direction={{ base: 'column', md: 'row' }}
+          >
+            <Text maxW='62ch' fontSize={{ base: 'lg', md: 'xl' }}>
+              {study.problem}
+            </Text>
+            <Box w='full' maxW={{ base: '18rem', lg: '22rem' }} flexShrink={0}>
+              <ProjectArt id={slug} />
+            </Box>
+          </Flex>
           <Flex mt='8' wrap='wrap' gap='6' fontSize='sm'>
             <Text color='muted'>
               {project.technologies.map(({ name }) => name).join(' · ')}
@@ -104,45 +118,7 @@ const ProjectPage: NextPage<{ slug: string }> = ({ slug }) => {
       </Box>
 
       <Block title='How it works'>
-        <Grid
-          as='ol'
-          listStyleType='none'
-          templateColumns={{ base: '1fr', md: 'repeat(5, minmax(0, 1fr))' }}
-          gap='6'
-        >
-          {study.flow.map(({ name, note }, i) => (
-            <Box
-              as='li'
-              key={name}
-              pos='relative'
-              p='4'
-              border='1px solid'
-              borderColor='line'
-              // Arrow into the next box: down when stacked, right in a row.
-              _after={
-                i < study.flow.length - 1
-                  ? {
-                      content: { base: '"↓"', md: '"→"' },
-                      pos: 'absolute',
-                      color: 'accent',
-                      lineHeight: '1.5rem',
-                      w: '1.5rem',
-                      textAlign: 'center',
-                      top: { base: '100%', md: 'calc(50% - 0.75rem)' },
-                      left: { base: 'calc(50% - 0.75rem)', md: '100%' },
-                    }
-                  : undefined
-              }
-            >
-              <Text fontWeight='semibold' lineHeight='1.3'>
-                {name}
-              </Text>
-              <Text mt='1' fontSize='sm' color='muted'>
-                {note}
-              </Text>
-            </Box>
-          ))}
-        </Grid>
+        <FlowDiagram key={slug} flow={study.flow} failure={study.failure} />
       </Block>
 
       <Block title='Decisions that mattered'>
@@ -175,7 +151,12 @@ const ProjectPage: NextPage<{ slug: string }> = ({ slug }) => {
             </Reveal>
           ))}
         </SimpleGrid>
-        <Text mt='10' maxW='65ch' fontSize='sm'>
+        {study.charts.map((chart) => (
+          <Box key={chart.title} mt='14'>
+            <BarChart {...chart} />
+          </Box>
+        ))}
+        <Text mt='14' maxW='65ch' fontSize='sm'>
           <strong>What this doesn’t show.</strong> {study.limits}
         </Text>
       </Block>

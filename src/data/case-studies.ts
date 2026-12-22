@@ -1,3 +1,5 @@
+import type { Glyph } from '@components/project/StageGlyph'
+
 /**
  * Write-ups for /projects/[slug], keyed by project id.
  * Every figure traces to a committed file or logged run in that project's repo.
@@ -6,10 +8,25 @@
 export interface CaseStudy {
   problem: string
   /** Left-to-right stages, drawn as the diagram. */
-  flow: { name: string; note: string }[]
+  flow: { name: string; note: string; glyph: Glyph }[]
   decisions: { title: string; body: string }[]
   results: { value: string; label: string }[]
+  charts: Chart[]
   limits: string
+  /** Optional second walk through the diagram, showing what happens when it breaks. */
+  failure?: {
+    label: string
+    steps: { at: number; say: string; failed?: boolean }[]
+  }
+}
+
+export interface Chart {
+  title: string
+  unit: string
+  /** Axis maximum; defaults to the largest bar. */
+  max?: number
+  bars: { label: string; value: number; highlight?: boolean }[]
+  source: string
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -17,12 +34,33 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem:
       'Running a stranger’s code can go wrong in two ways: the code attacks the host, or the system around it loses the job when something crashes. Sentinel is built to handle both.',
     flow: [
-      { name: 'Go API', note: 'validates and accepts' },
-      { name: 'Postgres', note: 'job and outbox row, one transaction' },
-      { name: 'RabbitMQ', note: 'durable quorum queue' },
-      { name: 'Worker', note: 'claims the job on a lease' },
-      { name: 'nsjail', note: 'one sandbox per run' },
+      { name: 'Go API', note: 'validates and accepts', glyph: 'check' },
+      {
+        name: 'Postgres',
+        note: 'job and outbox row, one transaction',
+        glyph: 'database',
+      },
+      { name: 'RabbitMQ', note: 'durable quorum queue', glyph: 'queue' },
+      { name: 'Worker', note: 'claims the job on a lease', glyph: 'lease' },
+      { name: 'nsjail', note: 'one sandbox per run', glyph: 'sandbox' },
     ],
+    failure: {
+      label: 'Crash the worker',
+      steps: [
+        { at: 0, say: 'A new job is accepted.' },
+        { at: 1, say: 'The job and its queue message are saved together.' },
+        { at: 2, say: 'The message waits in the queue.' },
+        { at: 3, say: 'A worker claims the job and starts its lease.' },
+        { at: 3, say: 'The worker dies halfway through.', failed: true },
+        {
+          at: 1,
+          say: 'The lease runs out. Postgres still says “not finished”.',
+        },
+        { at: 2, say: 'The reaper sends the job again.' },
+        { at: 3, say: 'Another worker claims it.' },
+        { at: 4, say: 'It runs in a fresh sandbox. Nothing was lost.' },
+      ],
+    },
     decisions: [
       {
         title: 'An outbox instead of “insert, then publish”',
@@ -48,6 +86,19 @@ export const caseStudies: Record<string, CaseStudy> = {
         label: 'workers, configured to scale on queue depth',
       },
     ],
+    charts: [
+      {
+        title: 'Most runs start and finish within 45 ms, sandbox included',
+        unit: ' ms',
+        bars: [
+          { label: 'Fastest', value: 18.9 },
+          { label: 'Median', value: 25.7, highlight: true },
+          { label: '90th percentile', value: 44.9 },
+          { label: 'Slowest', value: 66.0 },
+        ],
+        source: 'Trivial Python program, 25 runs, one machine.',
+      },
+    ],
     limits:
       'The timing is 25 runs on one machine, not a load test. The API has no login yet.',
   },
@@ -55,11 +106,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem:
       'Every garbage collector trades pause time against throughput and memory. I wanted to feel those trade-offs by building five collectors behind one API and running the same program on each.',
     flow: [
-      { name: 'make<T>()', note: 'bump-pointer allocation' },
-      { name: 'Gc<T> handles', note: 'the exact set of roots' },
-      { name: 'Write barrier', note: 'records pointer changes' },
-      { name: 'Mark', note: 'tri-color, from the roots' },
-      { name: 'Reclaim', note: 'sweep, compact or copy' },
+      { name: 'make<T>()', note: 'bump-pointer allocation', glyph: 'alloc' },
+      { name: 'Gc<T> handles', note: 'the exact set of roots', glyph: 'tree' },
+      {
+        name: 'Write barrier',
+        note: 'records pointer changes',
+        glyph: 'barrier',
+      },
+      { name: 'Mark', note: 'tri-color, from the roots', glyph: 'graph' },
+      { name: 'Reclaim', note: 'sweep, compact or copy', glyph: 'sweep' },
     ],
     decisions: [
       {
@@ -79,13 +134,28 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         value: '~2×',
         label:
-          'shorter worst pause: 7 to 9 ms incremental, 14 to 19 ms mark-compact',
+          'shorter worst pause than mark-compact when marking is incremental (7 to 9 ms, down from 14 to 19)',
       },
       { value: '5', label: 'collector policies behind one heap API' },
       {
         value: '3',
         label:
           'sanitizers in the test presets: address, undefined behaviour, thread',
+      },
+    ],
+    charts: [
+      {
+        title: 'Moving objects is what makes pauses long',
+        unit: ' ms',
+        bars: [
+          { label: 'Mark-compact', value: 14.0, highlight: true },
+          { label: 'Generational', value: 11.8, highlight: true },
+          { label: 'Concurrent', value: 7.9 },
+          { label: 'Mark-sweep', value: 7.0 },
+          { label: 'Incremental', value: 6.9 },
+        ],
+        source:
+          'Longest pause in one full benchmark run, 32 MB heap. Purple collectors move objects. Incremental only ties plain mark-sweep, because sweeping, not marking, dominates both.',
       },
     ],
     limits:
@@ -95,11 +165,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem:
       'I wanted to build the core idea of the GFS paper rather than just read it: keep metadata and file bytes in separate systems, and send every write through a log.',
     flow: [
-      { name: 'Append', note: 'record keyed by file path' },
-      { name: 'Redpanda', note: 'ordered log per file' },
-      { name: 'Flusher', note: 'seals at 64 MB or 5 seconds' },
-      { name: 'MinIO', note: 'chunk bytes' },
-      { name: 'etcd', note: 'path to chunk list' },
+      { name: 'Append', note: 'record keyed by file path', glyph: 'doc' },
+      { name: 'Redpanda', note: 'ordered log per file', glyph: 'queue' },
+      { name: 'Flusher', note: 'seals at 64 MB or 5 seconds', glyph: 'pack' },
+      { name: 'MinIO', note: 'chunk bytes', glyph: 'database' },
+      { name: 'etcd', note: 'path to chunk list', glyph: 'tree' },
     ],
     decisions: [
       {
@@ -126,6 +196,19 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       { value: '35.9 bytes', label: 'of metadata per chunk' },
     ],
+    charts: [
+      {
+        title: 'The same 8 MB reads slower the more pieces it is in',
+        unit: ' MB/s',
+        bars: [
+          { label: '1 chunk', value: 2234, highlight: true },
+          { label: '8 chunks', value: 1115 },
+          { label: '64 chunks', value: 297 },
+        ],
+        source:
+          'Each chunk costs one more round trip, paid one after another. That is the case for large chunks.',
+      },
+    ],
     limits:
       'It is not a GFS clone: there is no replication and no lease protocol. Everything ran on one machine, so the ratios matter more than the absolute speeds.',
   },
@@ -133,11 +216,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem:
       'If a language model is rewarded for passing a check, it may learn to beat the check instead of doing the task. Crucible trains models on infrastructure code, grades them by actually running the output, and records attempts to cheat.',
     flow: [
-      { name: 'Task', note: 'write a config or Dockerfile' },
-      { name: 'Model', note: 'proposes an answer' },
-      { name: 'Verifier', note: 'builds or validates it for real' },
-      { name: 'Hack flags', note: 'timeouts, egress, gaming' },
-      { name: 'Reward', note: 'feeds back into training' },
+      { name: 'Task', note: 'write a config or Dockerfile', glyph: 'doc' },
+      { name: 'Model', note: 'proposes an answer', glyph: 'network' },
+      {
+        name: 'Verifier',
+        note: 'builds or validates it for real',
+        glyph: 'check',
+      },
+      { name: 'Hack flags', note: 'timeouts, egress, gaming', glyph: 'flag' },
+      { name: 'Reward', note: 'feeds back into training', glyph: 'bars' },
     ],
     decisions: [
       {
@@ -165,6 +252,22 @@ export const caseStudies: Record<string, CaseStudy> = {
         label: 'laptop GPU, fine-tuning Qwen2.5-0.5B with LoRA',
       },
     ],
+    charts: [
+      {
+        title: 'Three of four training runs beat the untrained model',
+        unit: '%',
+        max: 100,
+        bars: [
+          { label: 'Untrained', value: 43.3 },
+          { label: 'Seed 1', value: 39.2, highlight: true },
+          { label: 'Seed 2', value: 60.8, highlight: true },
+          { label: 'Seed 3', value: 53.3, highlight: true },
+          { label: 'Seed 4', value: 55.0, highlight: true },
+        ],
+        source:
+          'Sampled first-try success, 15 held-out tasks, 8 samples each. Bars run to 100%.',
+      },
+    ],
     limits:
       'The held-out set is 15 tasks and the spread between seeds is about as large as the gain. It is a promising signal, not a settled result.',
   },
@@ -172,11 +275,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem:
       'A language model forgets whatever falls out of its context window. Memora stores conversations, turns them into dated facts, and returns only what fits a fixed budget. I then tested whether its forgetting idea really helps.',
     flow: [
-      { name: 'Chat text', note: 'split into episodes' },
-      { name: 'Qdrant', note: 'similarity search' },
-      { name: 'Sleep cycle', note: 'clusters episodes into facts' },
-      { name: 'Neo4j', note: 'facts with valid dates' },
-      { name: 'Knapsack', note: 'packs a token budget' },
+      { name: 'Chat text', note: 'split into episodes', glyph: 'doc' },
+      { name: 'Qdrant', note: 'similarity search', glyph: 'search' },
+      {
+        name: 'Sleep cycle',
+        note: 'clusters episodes into facts',
+        glyph: 'cluster',
+      },
+      { name: 'Neo4j', note: 'facts with valid dates', glyph: 'graph' },
+      { name: 'Knapsack', note: 'packs a token budget', glyph: 'pack' },
     ],
     decisions: [
       {
@@ -207,6 +314,20 @@ export const caseStudies: Record<string, CaseStudy> = {
         label: 'of the exact optimum, on average, from the greedy knapsack',
       },
     ],
+    charts: [
+      {
+        title: 'My forgetting rule lost to two simpler ideas',
+        unit: '%',
+        max: 100,
+        bars: [
+          { label: 'My forgetting rule', value: 44.9, highlight: true },
+          { label: 'Best of 20 random deletions', value: 51.4 },
+          { label: 'Just prefer recent facts', value: 74.3 },
+        ],
+        source:
+          'How often the up-to-date fact ranked first. The recency rule was tuned in its own favour, as registered. Bars run to 100%.',
+      },
+    ],
     limits:
       'The graph half of retrieval is wired in but doesn’t yet surface in the top results, and the reranker performed about the same as plain similarity.',
   },
@@ -214,11 +335,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     problem:
       'Attention variants are usually compared by a formula for cache size, or on large datacenter cards that never fill up. I wanted to know what really happens when you serve them on a 6 GB GPU until it runs out of memory.',
     flow: [
-      { name: '4 variants', note: 'MHA, GQA, MQA, sliding window' },
-      { name: 'Train', note: 'same budget for each' },
-      { name: 'Serve', note: 'batched decoding' },
-      { name: 'Raise the load', note: 'until CUDA runs out' },
-      { name: 'Compare', note: 'measured against formula' },
+      {
+        name: '4 variants',
+        note: 'MHA, GQA, MQA, sliding window',
+        glyph: 'variants',
+      },
+      { name: 'Train', note: 'same budget for each', glyph: 'network' },
+      { name: 'Serve', note: 'batched decoding', glyph: 'queue' },
+      { name: 'Raise the load', note: 'until CUDA runs out', glyph: 'gauge' },
+      { name: 'Compare', note: 'measured against formula', glyph: 'bars' },
     ],
     decisions: [
       {
@@ -248,6 +373,29 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         value: '4×',
         label: 'overestimate of the ring cache’s memory by the same formula',
+      },
+    ],
+    charts: [
+      {
+        title: 'One change barely helps. Two together quadruple capacity',
+        unit: '',
+        bars: [
+          { label: 'Standard attention', value: 128 },
+          { label: 'Sliding window, full cache', value: 128 },
+          { label: 'Sliding window, ring cache', value: 192 },
+          { label: 'Ring cache, chunked prompts', value: 512, highlight: true },
+        ],
+        source:
+          'Most sequences served at once before running out of memory, 6 GB GPU.',
+      },
+      {
+        title: 'The formula promised far more than the card delivered',
+        unit: '×',
+        bars: [
+          { label: 'Formula', value: 6 },
+          { label: 'Measured', value: 1.5, highlight: true },
+        ],
+        source: 'Capacity gap between standard and multi-query attention.',
       },
     ],
     limits:

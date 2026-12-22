@@ -15,6 +15,7 @@ import NextImage from 'next/image'
 import NextLink from 'next/link'
 import { usePostHog } from 'posthog-js/react'
 import { Reveal } from '@components/meta'
+import { hasArt, ProjectArt } from '@components/project/ProjectArt'
 import { config } from '@config/config'
 import { caseStudies } from '@data/case-studies'
 import { FEATURED_COUNT, projects } from '@data/projects'
@@ -184,6 +185,11 @@ const Preview: React.FC<{ activeId: string | null }> = ({ activeId }) => (
         {image && (
           <Box mb='4' border='1px solid' borderColor='hair'>
             <NextImage src={image.src} alt='' sizes='15rem' />
+          </Box>
+        )}
+        {hasArt(id) && (
+          <Box mb='4'>
+            <ProjectArt id={id} />
           </Box>
         )}
         <HStack spacing='4'>
