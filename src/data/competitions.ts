@@ -4,6 +4,7 @@ import ConvolveScholar from '@public/img/competitions/convolve-scholar.png'
 // notebook/backend projects with no UI. Drop a PNG in public/img/competitions/
 // and add `image: { src: <Import> }` to give the rest a picture too.
 // `result` is the badge: a finish where there is one, otherwise the track.
+// `stat` and `image` entries get the large tiles; see Competitions.tsx.
 // Entries without `repoUrl` have a private repo, so there is nothing to link to.
 export const competitions = [
   {
@@ -11,6 +12,7 @@ export const competitions = [
     result: 'Finalist',
     period: 'June 2026 - July 2026',
     repoUrl: 'https://github.com/Harsh-BH/amex-2026',
+    stat: { value: '44.9% → 91.9%', label: 'of the true top 20% found' },
     description:
       'Ranked 500,000 Premier cardmembers by profitability with no labels to learn from. Combining 30 revenue-minus-cost equations raised capture of the true top 20% from 44.9% to 91.9%, with a model simple enough to explain line by line.',
     technologies: ['Python', 'Pandas', 'Feature Engineering', 'Ranking'],
@@ -19,6 +21,7 @@ export const competitions = [
     name: 'Inter IIT Tech Meet 13.0 — Dream11',
     result: 'Gold (team)',
     period: 'November 2024 - December 2024',
+    stat: { value: '8.09 of 11', label: 'players picked right per T20 match' },
     description:
       'Predict which 11 of 22 players will top the fantasy scoreboard. Our pipeline ranks players with 9 XGBoost models trained on 17,891 matches, and gets 8.09 of the 11 right per T20 on 22 held-out games. I built the features for the Test format.',
     technologies: ['Python', 'XGBoost', 'Feature Engineering'],

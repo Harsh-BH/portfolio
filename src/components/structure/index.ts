@@ -1,11 +1,10 @@
-
 export * from './Competitions/Competitions'
 export * from './ContactMe/ContactMe'
+export * from './Ending/Ending'
 export * from './Footer/Footer'
 export * from './Header/Header'
 export * from './Hero/Hero'
 export * from './WorkExperience/Workexperience'
 export * from './SelectedProjects/SelectedProjects'
-export * from './SkillSet/SkillSet'
 export * from './SlashDivider/SlashDivider'
 export * from './TagsBar/TagsBar'

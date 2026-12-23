@@ -9,12 +9,11 @@ A single-page personal portfolio for Harsh Bhatt showcasing selected projects, w
 ## Features
 
 - **Hero section** with a shifting pastel gradient and a line-by-line headline reveal.
-- **Selected projects** section driven by a typed project list — a text-first index where hovering a row dims the others and previews its screenshot and stack. Display order is array order in `src/data/projects.ts`.
+- **Selected projects**: the first four as large panels in a swipeable strip with their animated diagrams, the rest as one-line rows that open. Display order is array order in `src/data/projects.ts`.
 - **Project write-ups** at `/projects/[slug]`, one per entry in `src/data/case-studies.ts`.
-- **Work experience** timeline with a scroll-linked progress line.
-- **White papers** section linking to published documents.
-- **Skill set** section listing technologies by category.
-- **About Me** section with bio and profile image.
+- **Work experience** timeline with a scroll-linked progress line and expandable highlights.
+- **Competitions and papers** in one mixed-size grid.
+- **About and skills** side by side, then a closing contact panel.
 - **Responsive header** with an active-section marker and a mobile menu, plus a footer.
 - **Internationalization (i18n)** via `next-i18next` (English, in `public/locales`).
 - **SEO** defaults configured through `next-seo` (Open Graph, Twitter, canonical, and language alternates).

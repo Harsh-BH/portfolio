@@ -1,3 +1,5 @@
 export * from './ButtonArrow'
+export * from './Disclosure'
 export * from './Fonts'
+export * from './Rainbow'
 export * from './Reveal'

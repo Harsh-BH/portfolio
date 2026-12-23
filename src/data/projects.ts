@@ -39,7 +39,9 @@ import MailCold from '@public/img/projects/mailcold.png'
 import MemeCoin from '@public/img/projects/memecoinagent.png'
 import type { Project } from '@utils/types'
 
-// Display order is array order. The first FEATURED_COUNT show by default.
+// Display order is array order. The first STRIP_COUNT get a large panel (each
+// needs a case study for its diagram); up to FEATURED_COUNT are listed by default.
+export const STRIP_COUNT = 4
 export const FEATURED_COUNT = 8
 
 export const projects: Project[] = [

@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useTranslation } from 'next-i18next'
 import {
   Box,
   chakra,
@@ -9,13 +10,14 @@ import {
   UnorderedList,
 } from '@chakra-ui/react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { Reveal } from '@components/meta'
+import { Disclosure, Reveal } from '@components/meta'
 import { workExperiences } from '@data/experience'
 import { Section } from '../Section/Section'
 
 const Progress = chakra(motion.div)
 
 export const WorkExperience: React.FC = () => {
+  const { t } = useTranslation('common')
   const ref = useRef<HTMLDivElement>(null)
   // Fills as the timeline passes the middle of the viewport.
   const { scrollYProgress } = useScroll({
@@ -75,11 +77,23 @@ export const WorkExperience: React.FC = () => {
               {job.description}
             </Text>
             {job.highlights && (
-              <UnorderedList mt='3' ml='5' spacing='1.5' maxW='65ch'>
-                {job.highlights.map((highlight) => (
-                  <ListItem key={highlight}>{highlight}</ListItem>
-                ))}
-              </UnorderedList>
+              <Box mt='4'>
+                <Disclosure
+                  // The current job starts open: skimmers should see one in full.
+                  defaultOpen={job.period.endsWith('Present')}
+                  summary={
+                    <Text as='span' fontWeight='semibold'>
+                      {t('highlights')}
+                    </Text>
+                  }
+                >
+                  <UnorderedList pt='3' ml='5' spacing='1.5' maxW='65ch'>
+                    {job.highlights.map((highlight) => (
+                      <ListItem key={highlight}>{highlight}</ListItem>
+                    ))}
+                  </UnorderedList>
+                </Disclosure>
+              </Box>
             )}
             {job.technologies.length > 0 && (
               <Text mt='4' fontSize='sm'>

@@ -8,12 +8,12 @@ import { EASE_CURVE } from '../../../theme/ease'
 
 interface SectionProps {
   id: SectionId
-  /** Rendered under the title, in the column that sticks while you scroll. */
-  aside?: ReactNode
+  /** Title above the content instead of beside it. */
+  isWide?: boolean
   children: ReactNode
 }
 
-export const Section: React.FC<SectionProps> = ({ id, aside, children }) => {
+export const Section: React.FC<SectionProps> = ({ id, isWide, children }) => {
   const { t } = useTranslation('common')
   const index = sections.findIndex((section) => section.id === id)
 
@@ -38,15 +38,18 @@ export const Section: React.FC<SectionProps> = ({ id, aside, children }) => {
         </motion.div>
       </motion.div>
       <Grid
-        templateColumns={{ base: 'minmax(0, 1fr)', lg: '15rem minmax(0, 1fr)' }}
+        templateColumns={{
+          base: 'minmax(0, 1fr)',
+          lg: isWide ? undefined : '15rem minmax(0, 1fr)',
+        }}
         columnGap='12'
         rowGap='10'
         px={{ base: '4', md: '8' }}
-        py={{ base: '16', md: '24' }}
+        py={{ base: '14', md: '20' }}
       >
         <Box
           alignSelf='start'
-          pos={{ lg: 'sticky' }}
+          pos={{ lg: isWide ? 'static' : 'sticky' }}
           top='calc(var(--chakra-sizes-header-height) + 2rem)'
         >
           <Reveal>
@@ -67,9 +70,8 @@ export const Section: React.FC<SectionProps> = ({ id, aside, children }) => {
               {t(sections[index].label)}
             </Heading>
           </Reveal>
-          {aside}
         </Box>
-        <Box>{children}</Box>
+        <Box minW='0'>{children}</Box>
       </Grid>
     </Box>
   )

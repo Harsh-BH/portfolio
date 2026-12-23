@@ -4,15 +4,14 @@ import { MainLayout } from '@components/layouts/MainLayout'
 import {
   Competitions,
   // ContactMe,
+  Ending,
   Hero,
   SelectedProjects,
-  SkillSet,
   SlashDivider,
   WorkExperience,
 } from '@components/structure'
 import { useLogMessage } from '@utils/hooks/use-log-message'
 import { config } from '@config/config'
-import { WhitePapers } from '@components/structure/WhitePaper/whitepapercomponent'
 import { AboutMe } from '@components/structure/aboutme/aboutme'
 
 const Home: NextPage = () => {
@@ -25,9 +24,8 @@ const Home: NextPage = () => {
       <SelectedProjects />
       <WorkExperience />
       <Competitions />
-      <WhitePapers />
-      <SkillSet />
       <AboutMe />
+      <Ending />
       {/* <ContactMe /> */}
     </MainLayout>
   )
