@@ -6,6 +6,7 @@ import { Disclosure, Reveal } from '@components/meta'
 import { hasArt, ProjectArt } from '@components/project/ProjectArt'
 import { config } from '@config/config'
 import { FEATURED_COUNT, projects, STRIP_COUNT } from '@data/projects'
+import { glideId } from '@utils/view-transition'
 import { Section } from '../Section/Section'
 import { ProjectLinks } from './ProjectLinks'
 import { ProjectStrip } from './ProjectStrip'
@@ -47,7 +48,12 @@ export const SelectedProjects: React.FC = () => {
                       fontWeight='semibold'
                       fontSize='lg'
                     >
-                      {project.title}
+                      <span
+                        id={glideId(project.id)}
+                        style={{ display: 'inline-block' }}
+                      >
+                        {project.title}
+                      </span>
                     </Text>
                     <Text
                       as='span'

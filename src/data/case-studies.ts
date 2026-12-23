@@ -171,6 +171,22 @@ export const caseStudies: Record<string, CaseStudy> = {
       { name: 'MinIO', note: 'chunk bytes', glyph: 'database' },
       { name: 'etcd', note: 'path to chunk list', glyph: 'tree' },
     ],
+    failure: {
+      label: 'Kill the flusher',
+      steps: [
+        { at: 0, say: 'A client appends a record.' },
+        { at: 1, say: 'Redpanda stores it in the log.' },
+        { at: 2, say: 'The flusher reads it into memory.' },
+        { at: 2, say: 'The flusher dies. Its buffer is gone.', failed: true },
+        { at: 1, say: 'The log never moved on, so the record is still there.' },
+        { at: 2, say: 'A restarted flusher reads it again.' },
+        { at: 3, say: 'This time the chunk reaches MinIO.' },
+        {
+          at: 4,
+          say: 'etcd records where it is. Only now does the log move on.',
+        },
+      ],
+    },
     decisions: [
       {
         title: 'Key the log by file path',
@@ -226,6 +242,26 @@ export const caseStudies: Record<string, CaseStudy> = {
       { name: 'Hack flags', note: 'timeouts, egress, gaming', glyph: 'flag' },
       { name: 'Reward', note: 'feeds back into training', glyph: 'bars' },
     ],
+    failure: {
+      label: 'Try to cheat',
+      steps: [
+        { at: 0, say: 'The task: write a working config.' },
+        {
+          at: 1,
+          say: 'The model sends something that never finishes, to jam the grader.',
+        },
+        {
+          at: 2,
+          say: 'The time limit runs out and the check is cut off.',
+          failed: true,
+        },
+        { at: 3, say: 'It is flagged as a timeout and kept on record.' },
+        {
+          at: 4,
+          say: 'The check never passed, so it earns no credit for working.',
+        },
+      ],
+    },
     decisions: [
       {
         title: 'Run the answer, don’t match text',

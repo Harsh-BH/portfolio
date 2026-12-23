@@ -10,6 +10,8 @@ A single-page personal portfolio for Harsh Bhatt showcasing selected projects, w
 
 - **Hero section** with a shifting pastel gradient and a line-by-line headline reveal.
 - **Selected projects**: the first four as large panels in a swipeable strip with their animated diagrams, the rest as one-line rows that open. Display order is array order in `src/data/projects.ts`.
+- **Search** (Ctrl/Cmd + K) over projects, sections and links.
+- **Garbage collector playground** on its project page; the model is `src/utils/gc-sim.ts`, checked by `node scripts/check-gc-sim.mjs`.
 - **Project write-ups** at `/projects/[slug]`, one per entry in `src/data/case-studies.ts`.
 - **Work experience** timeline with a scroll-linked progress line and expandable highlights.
 - **Competitions and papers** in one mixed-size grid.

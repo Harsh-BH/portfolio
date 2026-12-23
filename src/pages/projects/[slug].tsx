@@ -16,10 +16,12 @@ import { MainLayout } from '@components/layouts/MainLayout'
 import { Reveal } from '@components/meta'
 import { BarChart } from '@components/project/BarChart'
 import { FlowDiagram } from '@components/project/FlowDiagram'
+import { GcPlayground } from '@components/project/GcPlayground'
 import { ProjectArt } from '@components/project/ProjectArt'
 import { config, NAME, SITE_URL } from '@config/config'
 import { caseStudies } from '@data/case-studies'
 import { projects } from '@data/projects'
+import { GLIDE } from '@utils/view-transition'
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({
   title,
@@ -62,15 +64,18 @@ const ProjectPage: NextPage<{ slug: string }> = ({ slug }) => {
         <Link as={NextLink} href='/#projects' variant='slide' fontSize='sm'>
           ← All projects
         </Link>
+        <Heading
+          as='h1'
+          variant='hero'
+          size='hero'
+          mt={{ base: '12', md: '20' }}
+          // Shrink to the text so the glide scales it evenly.
+          w='fit-content'
+          sx={{ viewTransitionName: GLIDE }}
+        >
+          {project.title}
+        </Heading>
         <Reveal>
-          <Heading
-            as='h1'
-            variant='hero'
-            size='hero'
-            mt={{ base: '12', md: '20' }}
-          >
-            {project.title}
-          </Heading>
           <Flex
             mt='8'
             gap='10'
@@ -120,6 +125,12 @@ const ProjectPage: NextPage<{ slug: string }> = ({ slug }) => {
       <Block title='How it works'>
         <FlowDiagram key={slug} flow={study.flow} failure={study.failure} />
       </Block>
+
+      {slug === 'garbage-collector' && (
+        <Block title='Try it'>
+          <GcPlayground />
+        </Block>
+      )}
 
       <Block title='Decisions that mattered'>
         {study.decisions.map(({ title: heading, body }) => (

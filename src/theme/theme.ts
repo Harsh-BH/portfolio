@@ -1,4 +1,5 @@
 import { extendTheme } from '@chakra-ui/react'
+import { EASE } from './ease'
 import { Button, Heading, Input, Link, Textarea } from './components'
 
 export const theme = extendTheme({
@@ -36,10 +37,15 @@ export const theme = extendTheme({
         background: 'accent',
         color: 'paper',
       },
-      // Theme toggle cross-fade (View Transitions, see Header)
+      // Theme cross-fade and title glide, see utils/view-transition
       '::view-transition-old(root), ::view-transition-new(root)': {
         animationDuration: '0.35s',
       },
+      '::view-transition-group(project-title)': {
+        animationDuration: '0.6s',
+        animationTimingFunction: EASE,
+      },
+      '::view-transition-group(header)': { zIndex: 1 },
       '@media (prefers-reduced-motion: reduce)': {
         html: { scrollBehavior: 'auto' },
         '*, *::before, *::after': {

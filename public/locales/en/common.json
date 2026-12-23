@@ -45,5 +45,8 @@
   "previous-project": "Previous project",
   "next-project": "Next project",
   "highlights": "What I did",
-  "ending-title": "Let's talk."
+  "ending-title": "Let's talk.",
+  "search": "Search",
+  "search-placeholder": "Jump to a project, section or link",
+  "search-empty": "Nothing matches that."
 }

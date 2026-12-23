@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'next-i18next'
+import NextLink from 'next/link'
 import {
   Box,
   chakra,
+  Link,
   Flex,
   Heading,
   HStack,
@@ -15,6 +17,8 @@ import { ProjectArt } from '@components/project/ProjectArt'
 import { caseStudies } from '@data/case-studies'
 import type { Project } from '@utils/types'
 import { ProjectLinks } from './ProjectLinks'
+import { useTitleGlide } from '@utils/hooks/use-title-glide'
+import { glideId } from '@utils/view-transition'
 
 /**
  * Large panels in a natively scrolling row: swipe, trackpad, arrow keys, the
@@ -138,7 +142,7 @@ export const ProjectStrip: React.FC<{ projects: Project[] }> = ({
                 fontSize='clamp(1.25rem, 3.4vw, 2.5rem)'
                 lineHeight='1.1'
               >
-                {project.title}
+                <PanelTitle project={project} />
               </Heading>
               <Text mt='4' maxW='65ch' color='muted'>
                 {project.description.en}
@@ -181,3 +185,17 @@ export const ProjectStrip: React.FC<{ projects: Project[] }> = ({
     </Box>
   )
 }
+
+const PanelTitle: React.FC<{ project: Project }> = ({ project }) => (
+  <Link
+    as={NextLink}
+    id={glideId(project.id)}
+    href={`/projects/${project.id}`}
+    onClick={useTitleGlide(project.id)}
+    display='inline-block'
+    transition='color 0.2s ease'
+    _hover={{ color: 'accent' }}
+  >
+    {project.title}
+  </Link>
+)

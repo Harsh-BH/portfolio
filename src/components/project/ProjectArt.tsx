@@ -1,9 +1,21 @@
+import { useEffect, useRef, useState } from 'react'
 import { chakra } from '@chakra-ui/react'
+import { keyframes } from '@emotion/react'
+import { useInView } from 'framer-motion'
+import { EASE } from '../../theme/ease'
 
 /** Line drawings, one per featured project. Ink outlines, accent for the idea. */
 const INK = 'var(--chakra-colors-ink)'
 const FAINT = 'var(--chakra-colors-bar)'
 const ACCENT = 'var(--chakra-colors-accent)'
+
+const SHAPES = 'path, rect, circle, ellipse'
+const sketch = keyframes`
+  0% { stroke-dasharray: var(--length); stroke-dashoffset: var(--length); fill-opacity: 0; }
+  60% { fill-opacity: 0; }
+  100% { stroke-dasharray: var(--length); stroke-dashoffset: 0; }
+`
+const appear = keyframes`from { opacity: 0; }`
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
 
@@ -170,17 +182,50 @@ const art: Record<string, JSX.Element> = {
 
 export const hasArt = (id: string) => id in art
 
-export const ProjectArt: React.FC<{ id: string }> = ({ id }) => (
-  <chakra.svg
-    aria-hidden='true'
-    viewBox='0 0 240 140'
-    w='full'
-    fill='none'
-    stroke={INK}
-    strokeWidth='1.25'
-    strokeLinecap='round'
-    strokeLinejoin='round'
-  >
-    {art[id]}
-  </chakra.svg>
-)
+/** The drawing sketches itself in, stroke by stroke, when it is first seen. */
+export const ProjectArt: React.FC<{ id: string }> = ({ id }) => {
+  const ref = useRef<SVGSVGElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.4 })
+  // Undefined on the server, so the drawing is simply there without JavaScript.
+  const [state, setState] = useState<'waiting' | 'drawing'>()
+
+  useEffect(() => {
+    const shapes = ref.current?.querySelectorAll<SVGGeometryElement>(SHAPES)
+    shapes?.forEach((shape, i) => {
+      shape.style.setProperty('--length', `${shape.getTotalLength()}`)
+      shape.style.setProperty('--delay', `${(i / shapes.length) * 0.9}s`)
+    })
+    setState('waiting')
+  }, [id])
+
+  useEffect(() => {
+    if (inView && state === 'waiting') setState('drawing')
+  }, [inView, state])
+
+  return (
+    <chakra.svg
+      ref={ref}
+      aria-hidden='true'
+      viewBox='0 0 240 140'
+      w='full'
+      fill='none'
+      stroke={INK}
+      strokeWidth='1.25'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      data-state={state}
+      sx={{
+        '&[data-state=waiting]': { opacity: 0 },
+        '&[data-state=drawing]': {
+          [SHAPES]: {
+            animation: `${sketch} 0.9s ${EASE} var(--delay) backwards`,
+          },
+          // Dashes are already in use on these, so they fade in instead.
+          '[stroke-dasharray]': { animationName: `${appear}` },
+        },
+      }}
+    >
+      {art[id]}
+    </chakra.svg>
+  )
+}

@@ -16,18 +16,10 @@ import { usePostHog } from 'posthog-js/react'
 import { config, NAME } from '@config/config'
 import { sections } from '@data/sections'
 import { useActiveSection } from '@utils/hooks/use-active-section'
+import { startTransition } from '@utils/view-transition'
 import { Menu } from './Menu'
 import { NavItem } from './NavItem'
-
-/** Cross-fades the page where View Transitions exist, switches instantly elsewhere. */
-const withFade = (update: () => void) => {
-  const doc = document as Document & {
-    startViewTransition?: (callback: () => void) => unknown
-  }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!doc.startViewTransition || reduced) return update()
-  doc.startViewTransition(update)
-}
+import { Search } from './Search'
 
 export const Header: React.FC = () => {
   const { t } = useTranslation('common')
@@ -38,7 +30,14 @@ export const Header: React.FC = () => {
   const nextMode = colorMode === 'light' ? 'dark' : 'light'
 
   return (
-    <Box as='header' pos='sticky' zIndex='banner' top='0'>
+    <Box
+      as='header'
+      pos='sticky'
+      zIndex='banner'
+      top='0'
+      // Its own layer in view transitions, so a gliding title passes beneath.
+      sx={{ viewTransitionName: 'header' }}
+    >
       <Flex
         pos='relative'
         zIndex='banner'
@@ -107,13 +106,15 @@ export const Header: React.FC = () => {
               {t('resume')}
             </Link>
           </HStack>
+          <Search />
           <IconButton
             aria-label={`Switch to ${nextMode} mode`}
             icon={colorMode === 'light' ? <MoonIcon /> : <SunIcon />}
             variant='icon'
             size='icon'
             onClick={() => {
-              withFade(toggleColorMode)
+              // Cross-fades where it can, switches instantly elsewhere.
+              if (!startTransition(toggleColorMode)) toggleColorMode()
               posthog.capture('color_mode_toggled', { mode: nextMode })
             }}
           />

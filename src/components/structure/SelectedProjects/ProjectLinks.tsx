@@ -3,12 +3,14 @@ import { useTranslation } from 'next-i18next'
 import { HStack, Link } from '@chakra-ui/react'
 import { usePostHog } from 'posthog-js/react'
 import { caseStudies } from '@data/case-studies'
+import { useTitleGlide } from '@utils/hooks/use-title-glide'
 import type { Project } from '@utils/types'
 
 export const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
   const { t } = useTranslation('common')
   const posthog = usePostHog()
   const { id, title, homepage, github } = project
+  const glide = useTitleGlide(id)
   const style = {
     variant: 'slide',
     color: 'accent',
@@ -25,6 +27,7 @@ export const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
         <Link
           as={NextLink}
           href={`/projects/${id}`}
+          onClick={glide}
           aria-label={`${title}: ${t('read-more')}`}
           {...style}
         >
